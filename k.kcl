@@ -1,6 +1,6 @@
 package {
     name = "collab_export"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1920 K 空间数据导出 (行业与生态 / 协作平台)"

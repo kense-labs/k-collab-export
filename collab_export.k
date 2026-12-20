@@ -1,7 +1,7 @@
 namespace collab_export;
 
 import std;
-import .internal.core;
+import .internal.collab_export_core;
 
 struct ExportBundle {
     ok:           bool = false,
@@ -22,7 +22,7 @@ fn export_data(requester_role: i64, format_code: i64, snapshot_ver: i64, record_
     if requester_role < 3 {
         return ExportBundle { ok: false, rc: 1, .. };
     }
-    if !core::valid_fmt(format_code) {
+    if !collab_export_core::valid_fmt(format_code) {
         return ExportBundle { ok: false, rc: 2, .. };
     }
     if snapshot_ver <= 0 || record_count < 0 {

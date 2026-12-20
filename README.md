@@ -1,9 +1,35 @@
 # k-collab-export
 
-**规划中 · Planned** · K1920 · P3 · [MIT](LICENSE)
+K1920 · 空间数据导出 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的空间数据导出库，属于「行业与生态 / 协作平台」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+工作空间快照数据导出校验器，强制管理员以上权限 (role >= 3)、合法导出格式 (JSON/CSV/MD) 与非空快照版本。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/collab.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 架构与安装
 
-This is a proposed K library. No runtime or release is available yet.
+根门面 [`collab_export.k`](collab_export.k) 暴露公开类型与 API，核心实现隔离在 [`internal/`](internal/) 目录。
+
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import collab_export;`：
+
+```sh
+k add kense-labs/k-collab-export --version "^0.1.0"
+k lock
+k audit
+```
+
+## 本地验证与版本演进
+
+[实现](collab_export.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+k publish --dry-run
+```
+
+验证域：权限等级、导出格式与快照版本号共 16 组数据导出验证。
+
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。

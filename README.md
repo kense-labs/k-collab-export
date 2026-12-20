@@ -1,6 +1,6 @@
 # k-collab-export
 
-K1920 · 空间数据导出 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1920 · 空间数据导出 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 工作空间快照数据导出校验器，强制管理员以上权限 (role >= 3)、合法导出格式 (JSON/CSV/MD) 与非空快照版本。
 
@@ -11,7 +11,7 @@ K1920 · 空间数据导出 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import collab_export;`：
 
 ```sh
-k add kense-labs/k-collab-export --version "^0.1.0"
+k add kense-labs/k-collab-export --version "^0.1.1"
 k lock
 k audit
 ```

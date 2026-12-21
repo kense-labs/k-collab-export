@@ -11,14 +11,14 @@ struct ExportBundle {
     record_count: i64  = 0,
 }
 
-fn export_diagnostic(rc: i64) -> const u8[:] {
+inline fn export_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "admin_role_required_for_export"; }
     if rc == 2 { return "unsupported_export_format"; }
     return "invalid_snapshot_version_or_records";
 }
 
-fn export_data(requester_role: i64, format_code: i64, snapshot_ver: i64, record_count: i64) -> ExportBundle {
+inline fn export_data(requester_role: i64, format_code: i64, snapshot_ver: i64, record_count: i64) -> ExportBundle {
     if requester_role < 3 {
         return ExportBundle { ok: false, rc: 1, .. };
     }
